@@ -1,0 +1,229 @@
+/* ----------------------------
+   🌸 Base Tailwind Imports
+---------------------------- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ----------------------------
+   🌸 Global Styles
+---------------------------- */
+
+/* Apply the font setup and background globally */
+body {
+  @apply  text-[#2d2d2d] font-sans leading-relaxed;
+  font-family: "Open Sans", sans-serif;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+  scroll-behavior: smooth; /* Smooth scrolling between sections */
+}
+
+/* Global heading style (matches your Figma) */
+h1, h2, h3, h4 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  color: #2e2a25;
+}
+
+/* ----------------------------
+   🌸 Navbar Responsiveness
+---------------------------- */
+
+/* Navbar stays fixed on top */
+.navbar {
+  @apply fixed top-0 left-0 w-full backdrop-blur-md shadow-sm z-50;
+}
+
+/* Nav links: default + hover */
+.nav-link {
+  @apply text-[#2e2a25] hover:text-[#e85a4f] transition duration-200;
+}
+
+/* Mobile menu animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-menu {
+  animation: slideDown 0.3s ease-in-out;
+}
+
+/* ----------------------------
+   🌸 Hero Section Responsiveness
+---------------------------- */
+
+.hero {
+  @apply flex flex-col md:flex-row items-center justify-between gap-10 py-16 md:py-24 px-4 sm:px-6 lg:px-12;
+}
+
+.hero h1 {
+  @apply text-4xl sm:text-5xl md:text-6xl;
+}
+
+.hero h2 {
+  @apply text-2xl sm:text-3xl md:text-4xl italic leading-snug;
+}
+
+.hero p {
+  @apply text-base sm:text-lg text-gray-700;
+}
+
+/* ----------------------------
+   🌸 Services Section
+---------------------------- */
+
+.services {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-10;
+}
+
+.service-card {
+  @apply bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition duration-300;
+}
+
+.service-card h3 {
+  @apply text-xl font-serif mb-3 text-[#2e2a25];
+}
+
+.service-card p {
+  @apply text-sm text-gray-600;
+}
+
+/* ----------------------------
+   🌸 Portfolio Section
+---------------------------- */
+
+.portfolio {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+.portfolio-item {
+  @apply relative rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300;
+}
+
+.portfolio img {
+  @apply w-full h-64 object-cover transition-transform duration-500 hover:scale-105;
+}
+
+/* ----------------------------
+   🌸 Contact Section
+---------------------------- */
+
+.contact {
+  @apply relative bg-[#fbf1eb] py-16 md:py-24 overflow-hidden;
+}
+
+/* Form container */
+.contact form {
+  @apply bg-white rounded-lg shadow-md p-6 sm:p-8 space-y-4;
+}
+
+.contact input,
+.contact textarea {
+  @apply w-full border border-gray-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-[#e85a4f];
+}
+
+/* Submit button */
+.contact button {
+  @apply bg-[#e85a4f] text-white px-5 py-2 rounded-md hover:bg-[#c64940] transition;
+}
+
+/* ----------------------------
+   🌸 Footer
+---------------------------- */
+footer {
+  @apply text-center py-6 mt-12 text-sm text-gray-600 border-t border-[#e7d9d4];
+}
+
+/* ----------------------------
+   🌸 Animations & Utilities
+---------------------------- */
+
+/* Smooth fade-up animation for all sections */
+@layer components {
+  .fade-up {
+    animation: fadeUp 1s ease-in-out;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reusable container spacing */
+.section-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Section title styles */
+.section-title {
+  @apply text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-10 text-[#2e2a25];
+}
+
+/* Global responsive utility classes */
+@media (max-width: 768px) {
+  .text-balance {
+    text-align: center;
+  }
+}
+
+@layer utilities {
+  .font-island {
+    font-family: "Island Moments", cursive;
+    font-weight: 400;
+    color: #0F3255;
+  }
+
+  .font-halant {
+  font-family: "Halant", serif;
+  font-weight: 400;
+  line-height: 100%;
+  size: 40px;
+  color: #e24d28; /* Matches Figma */
+}
+.font-open-sans {
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  line-height: 100%;
+  color: #e24d28; /* Matches Figma */
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+
+.font-inter {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  color: #000000;
+}
+
+  .font-montserrat {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: 18px;
+  font-style: normal;
+  color: #252729;
+  }
+
+}
+
+
+
+
+
